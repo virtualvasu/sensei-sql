@@ -59,9 +59,9 @@ tight, vLLM's `cpu_offload_gb` can spill weights into system RAM.
 
 ## Offline operation
 
-After `make download`, nothing needs the network. `.env` sets `HF_HUB_OFFLINE=1`,
+After `make download`, nothing needs the network. `.env.example` sets `HF_HUB_OFFLINE=1`,
 `TRANSFORMERS_OFFLINE=1`, `HF_DATASETS_OFFLINE=1` and disables vLLM usage stats. The Makefile exports
-these for every target; when running scripts directly, use `set -a; source .env; set +a`.
+these for every target; when running scripts directly, use `set -a; source .env.example; set +a`.
 
 ## Verify
 
@@ -111,7 +111,7 @@ median 170). Pass rates per stage, pattern/hardness distributions and 50 random 
 ## Evaluation
 
 ```bash
-set -a; source .env; set +a
+set -a; source .env.example; set +a
 python -m sensei_sql.eval --model student --split dev            # base student, zero-shot
 python -m sensei_sql.eval --model teacher --split dev            # teacher, zero-shot
 python -m sensei_sql.eval --model teacher --split dev --few-shot # teacher, 3 train examples

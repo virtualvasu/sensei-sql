@@ -20,6 +20,7 @@ frontend/dist/
 
 # Caches / local env
 .cache/
+.env
 .env.local
 wandb/
 .ipynb_checkpoints/

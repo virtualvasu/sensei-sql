@@ -5,8 +5,8 @@ PY   := $(VENV)/bin/python
 # cu128 build, and vllm 0.19.1 is the newest release pinned to it (Qwen3.5 support since 0.17).
 TORCH_INDEX := https://download.pytorch.org/whl/cu128
 
-# Offline flags from .env apply to every target except `download`.
-include .env
+# Offline flags from .env.example apply to every target except `download`.
+include .env.example
 export
 
 .PHONY: venv install install-app download check test teacher train results app frontend frontend-data
